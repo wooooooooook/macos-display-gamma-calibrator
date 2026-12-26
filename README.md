@@ -1,30 +1,26 @@
-# Gamma Forge (display-gamma-forge)
+# macOS Display Gamma Calibrator
 
-[한국어](README.ko.md)
-
-A display gamma/tone curve adjuster for macOS. Fine-tune by eye, no colorimeter needed, and output the result as an **ICC profile**.
+A display gamma and tone curve calibrator for macOS. Fine-tune by eye, no colorimeter needed, and output the result as an **ICC profile**.
 
 Not an always-on app — it's a tool that generates a color profile. Quitting the app returns the screen to its original setting; select the new profile in System Settings › Displays › Color Profile to apply the result.
 
 Supports macOS 12 (Monterey) or later, both x86_64 and arm64.
 
-![Gamma Forge screenshot](docs/screenshot.png)
+![macOS Display Gamma Calibrator screenshot](docs/screenshot.png)
 
 ## Install
 
-An x86_64/arm64 universal binary is published on [Releases](https://github.com/wooooooooook/display-gamma-forge/releases). [install.sh](install.sh) downloads the latest version and verifies its checksum.
+[install.sh](install.sh) downloads the source code, builds it on your Mac, and launches the app. It requires Xcode Command Line Tools and opens the installer if they are missing.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/wooooooooook/display-gamma-forge/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/wooooooooook/macos-display-gamma-calibrator/main/install.sh | sh
 ```
-
-> The binary isn't signed or notarized. Run it only after `install.sh`'s checksum verification succeeds.
 
 ## Why
 
-macOS's auto-generated factory profile (from EDID) varies slightly in gamma and white point between monitors, and macOS doesn't offer a way to fine-tune it. Gamma Forge takes the factory profile as a base and adjusts only gamma, white balance, and per-channel midtones to produce a new ICC profile. Use it when the monitor itself lacks color adjustment, or has too little of it.
+macOS's auto-generated factory profile (from EDID) varies slightly in gamma and white point between monitors, and macOS doesn't offer a way to fine-tune it. macOS Display Gamma Calibrator takes the factory profile as a base and adjusts only gamma, white balance, and per-channel midtones to produce a new ICC profile. Use it when the monitor itself lacks color adjustment, or has too little of it.
 
-Fix the monitor at max brightness, or whatever brightness you normally use, before adjusting with Gamma Forge.
+Fix the monitor at max brightness, or whatever brightness you normally use, before adjusting with macOS Display Gamma Calibrator.
 
 ## How it works
 
@@ -47,8 +43,8 @@ Requires Xcode Command Line Tools.
 
 ```sh
 xcode-select --install
-swiftc -parse-as-library -O GammaForge.swift -o GammaForge
-./GammaForge
+swiftc -parse-as-library -O DisplayGammaCalibrator.swift -o DisplayGammaCalibrator
+./DisplayGammaCalibrator
 ```
 
 ## Usage
@@ -78,7 +74,7 @@ MIT License
 
 ## Author
 
-[![Contributors](https://contrib.rocks/image?repo=wooooooooook/display-gamma-forge)](https://github.com/wooooooooook/display-gamma-forge/graphs/contributors)
+[![Contributors](https://contrib.rocks/image?repo=wooooooooook/macos-display-gamma-calibrator)](https://github.com/wooooooooook/macos-display-gamma-calibrator/graphs/contributors)
 
 ## Support
 

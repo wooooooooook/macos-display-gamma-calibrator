@@ -1,8 +1,8 @@
-// GammaForge.swift — Gamma Forge (display-gamma-forge)
+// DisplayGammaCalibrator.swift — macOS Display Gamma Calibrator
 // 실시간으로 그래픽 출력 감마 테이블(vcgt)을 조절하고, 결과를 ICC 프로파일로 저장하는 작은 macOS 앱.
 //
 // 빌드 & 실행 (Xcode Command Line Tools 필요: xcode-select --install)
-//   swiftc -parse-as-library -O GammaForge.swift -o GammaForge && ./GammaForge
+//   swiftc -parse-as-library -O DisplayGammaCalibrator.swift -o DisplayGammaCalibrator && ./DisplayGammaCalibrator
 //
 // 원리
 //   - 미리보기: CGSetDisplayTransferByTable 로 디스플레이 감마 테이블(=vcgt가 로드되는 곳)을 직접 교체.
@@ -552,12 +552,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct GammaForgeApp: App {
+struct DisplayGammaCalibratorApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject private var tuner = Tuner()
 
     var body: some Scene {
-        WindowGroup("Gamma Forge") {
+        WindowGroup("macOS Display Gamma Calibrator") {
             ContentView().environmentObject(tuner)
         }
     }

@@ -1,26 +1,29 @@
 #!/bin/sh
-# Gamma Forge installer: downloads the latest universal binary release,
-# verifies its checksum, then runs it.
+# macOS Display Gamma Calibrator installer: downloads the source,
+# builds it on this Mac, then runs it.
 set -eu
 
-REPO="wooooooooook/display-gamma-forge"
-ASSET="GammaForge-macos-universal.tar.gz"
-BASE_URL="https://github.com/${REPO}/releases/latest/download"
+REPO="wooooooooook/macos-display-gamma-calibrator"
+NAME="DisplayGammaCalibrator"
+SOURCE_URL="https://raw.githubusercontent.com/${REPO}/main/${NAME}.swift"
+
+xcode-select -p >/dev/null 2>&1 || {
+  echo "Apple Command Line Tools are required."
+  echo "Click Install in the window that opens, then run the same command again."
+  xcode-select --install || true
+  exit 1
+}
 
 tmp_dir=$(mktemp -d)
 trap 'rm -rf "$tmp_dir"' EXIT
 
 cd "$tmp_dir"
 
-echo "Downloading ${ASSET}..."
-curl -fsSLO "${BASE_URL}/${ASSET}"
-curl -fsSLO "${BASE_URL}/${ASSET}.sha256"
+echo "Downloading source..."
+curl -fsSLO "${SOURCE_URL}"
 
-echo "Verifying checksum..."
-shasum -a 256 -c "${ASSET}.sha256"
+echo "Building..."
+swiftc -parse-as-library -O "${NAME}.swift" -o "${NAME}"
 
-echo "Extracting..."
-tar -xzf "${ASSET}"
-
-echo "Launching GammaForge..."
-./GammaForge
+echo "Launching ${NAME}..."
+"./${NAME}"

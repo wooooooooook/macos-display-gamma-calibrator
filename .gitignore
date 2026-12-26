@@ -34,11 +34,11 @@ playground.xcworkspace
 
 .build/
 
-# swiftc local build output (GammaForge.swift)
-/GammaForge
-/GammaForge-arm64
-/GammaForge-x86_64
-/GammaForge-universal
+# swiftc local build output (DisplayGammaCalibrator.swift)
+/DisplayGammaCalibrator
+/DisplayGammaCalibrator-arm64
+/DisplayGammaCalibrator-x86_64
+/DisplayGammaCalibrator-universal
 *.tar.gz
 *.tar.gz.sha256
 
